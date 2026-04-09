@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { Navbar } from "@/components/Navbar";
+
+const rockybilly = localFont({
+  src: "../../public/font/Rockybilly.ttf",
+  variable: "--font-rockybilly",
+});
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -28,9 +35,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn("antialiased", geistSans.variable, geistMono.variable, rockybilly.variable, inter.variable, "font-sans")}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+   
+      <body className="flex flex-col bg-[#0a0a0a] text-white overflow-x-clip">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+      </body>
     </html>
   );
 }
